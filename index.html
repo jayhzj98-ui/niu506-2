@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>牛來神教｜永恆鬆弛贖罪中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Serif+TC:wght@500;700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1b130d;
+      --parchment-light: #f6e8c8;
+      --parchment-mid: #e6cfa1;
+      --parchment-dark: #cbb07a;
+      --ink-brown: #2c1e16;
+      --ink-muted: #5c4333;
+      --seal-red: #8e1b14;
+      --gold-accent: #b8860b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 0%, #332216 0%, #140d09 100%);
+      color: var(--ink-brown);
+      font-family: 'Noto Serif TC', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      padding: 16px 14px 48px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      color: var(--parchment-light);
+      margin-bottom: 16px;
+      padding-top: 6px;
+    }
+
+    .brand-sub {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      color: #d4af37;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+
+    .header-desc {
+      font-size: 0.85rem;
+      color: #d8c39e;
+      margin-top: 6px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #d8c39e;
+      padding: 9px 4px;
+      border-radius: 8px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tab-btn span.icon {
+      font-size: 1.1rem;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, var(--parchment-light), var(--parchment-mid));
+      color: var(--ink-brown);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Parchment Card */
+    .parchment-card {
+      background: radial-gradient(circle at center, var(--parchment-light) 0%, var(--parchment-mid) 75%, var(--parchment-dark) 100%);
+      border-radius: 14px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(139, 90, 43, 0.28);
+      border: 2px solid #a88346;
+      position: relative;
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .parchment-card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 0 0 6px;
+      color: var(--ink-brown);
+      border-bottom: 1.5px solid rgba(44, 30, 22, 0.25);
+      padding-bottom: 8px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #5c3a1e;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #9e221a 0%, #73130d 100%);
+      color: #fdf5e6;
+      border-color: #4a0a06;
+      box-shadow: 0 4px 12px rgba(142, 27, 20, 0.35);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, #4a3525 0%, #2c1e16 100%);
+      color: var(--parchment-light);
+      border-color: #1a110b;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.35);
+      color: var(--ink-brown);
+      border: 1.5px dashed #7a5836;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Feature 1: Sin Checklist */
+    .sin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(92, 67, 51, 0.3);
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .sin-item.checked {
+      background: rgba(142, 27, 20, 0.12);
+      border-color: var(--seal-red);
+    }
+
+    .sin-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .sin-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--seal-red);
+    }
+
+    .sin-pts {
+      font-size: 0.78rem;
+      color: var(--seal-red);
+      font-weight: 700;
+      background: rgba(142, 27, 20, 0.1);
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--ink-brown);
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #9c7a4c;
+      background: rgba(255, 252, 245, 0.82);
+      color: var(--ink-brown);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--seal-red);
+      background: #fffdf8;
+    }
+
+    .judgment-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: rgba(44, 30, 22, 0.08);
+      border: 1.5px solid #8c683c;
+      border-radius: 10px;
+      text-align: center;
+      display: none;
+    }
+
+    .sin-score {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--seal-red);
+      line-height: 1.1;
+    }
+
+    .oracle-verdict {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin: 10px 0 14px;
+      font-weight: 600;
+    }
+
+    /* Feature 2: Certificate Generator & Serial Lock */
+    .verify-box {
+      background: rgba(142, 27, 20, 0.08);
+      border: 1.5px solid rgba(142, 27, 20, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .verify-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .verify-row input {
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .verify-row button {
+      width: auto;
+      white-space: nowrap;
+      padding: 10px 16px;
+    }
+
+    .verify-status {
+      font-size: 0.82rem;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .status-locked { color: var(--seal-red); }
+    .status-unlocked { color: #1f6b32; }
+
+    .preview-wrapper {
+      width: 100%;
+      margin: 12px 0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      border: 2px solid #8c683c;
+      background: #e6cfa1;
+    }
+
+    canvas#certCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .lang-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lang-btn {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1.5px solid #8c683c;
+      background: rgba(255,255,255,0.4);
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--ink-brown);
+      color: var(--parchment-light);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    #savedImageContainer {
+      margin-top: 14px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1.5px dashed #1f6b32;
+      border-radius: 10px;
+      text-align: center;
+      display: none;
+    }
+
+    #savedImageContainer img {
+      width: 100%;
+      border-radius: 6px;
+      margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* Feature 3: Oracle Lot */
+    .oracle-stage {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .cow-emblem {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3d6 0%, #d4af37 100%);
+      border: 4px double var(--ink-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .shake {
+      animation: shakeAnim 0.5s ease-in-out;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-14deg) scale(1.05); }
+      40% { transform: rotate(14deg) scale(1.05); }
+      60% { transform: rotate(-10deg); }
+      80% { transform: rotate(10deg); }
+    }
+
+    .lot-result {
+      margin-top: 16px;
+      padding: 16px;
+      background: rgba(255, 252, 244, 0.72);
+      border: 2px solid #9c7a4c;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .lot-rank {
+      display: inline-block;
+      background: var(--seal-red);
+      color: #fff;
+      padding: 3px 12px;
+      border-radius: 4px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .lot-poem {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.65;
+      margin: 8px 0 12px;
+      color: var(--ink-brown);
+    }
+
+    .yi-ji-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .yi-box, .ji-box {
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    .yi-box {
+      background: rgba(31, 107, 50, 0.12);
+      border: 1px solid rgba(31, 107, 50, 0.35);
+    }
+
+    .ji-box {
+      background: rgba(142, 27, 20, 0.1);
+      border: 1px solid rgba(142, 27, 20, 0.35);
+    }
+
+    /* Feature 4: Merit Wall */
+    .merit-banner {
+      background: rgba(44, 30, 22, 0.1);
+      border: 1px solid #8c683c;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .wall-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .wall-item {
+      background: rgba(255, 253, 248, 0.72);
+      border: 1px solid #b59463;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .wall-text {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .wall-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .merit-btn {
+      background: rgba(184, 134, 11, 0.18);
+      border: 1px solid #9c7a4c;
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-brown);
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: #a89373;
+      font-size: 0.75rem;
+      margin-top: 24px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand-sub">La Peace • Certificate of Indulgence</div>
+      <h1>牛來神教｜永恆鬆弛贖罪中心</h1>
+      <div class="header-desc">奉「永恆鬆弛」之神聖法令，放膽去耍廢，罪惡感退散！</div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-sin', this)">
+        <span class="icon">⚖️</span>
+        <span>罪狀審判</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-cert', this)">
+        <span class="icon">📜</span>
+        <span>領贖罪券</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-oracle', this)">
+        <span class="icon">🔮</span>
+        <span>鬆弛神諭</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-wall', this)">
+        <span class="icon">🕯️</span>
+        <span>積功德牆</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 罪狀懺悔室 -->
+    <section id="tab-sin" class="parchment-card active">
+      <h2 class="section-title">⚖️ 牛來神・靈魂罪狀審判</h2>
+      <p class="section-subtitle">勾選你最近犯下的微罪，測測你的罪惡值有多深</p>
+
+      <div class="sin-list" id="sinList">
+        <label class="sin-item">
+          <span class="sin-left"><input type="checkbox" class="sin-checkbox" value="上課靈魂出竅與打瞌睡" data-pts="18">上課靈魂出竅與打瞌睡</span>
+          <span class="sin-pts">+18%</span>
+        </label>
+        <label class="sin-item">
+          <span class="sin-left"><input type="checkbox" class="sin-checkbox" value="訊息已讀不回（或故意晚回）" data-pts="15">訊息已讀不回（或故意晚回）</span>
+          <span class="sin-pts">+15%</span>
+        </label>
+        <label class="sin-item">
+          <span class="sin-left"><input type="checkbox" class="sin-checkbox" value="凌晨三點偷吃宵夜" data-pts="20">凌晨三點偷吃宵夜</span>
+          <span class="sin-pts">+20%</span>
+        </label>
+        <label class="sin-item">
+          <span class="sin-left"><input type="checkbox" class="sin-checkbox" value="段考前一天還在滑手機" data-pts="25">段考前一天還在滑手機</span>
+          <span class="sin-pts">+25%</span>
+        </label>
+        <label class="sin-item">
+          <span class="sin-left"><input type="checkbox" class="sin-checkbox" value="說要讀書結果先整理書桌兩小時" data-pts="14">說要讀書結果先整理書桌兩小時</span>
+          <span class="sin-pts">+14%</span>
+        </label>
+        <label class="sin-item">
+          <span class="sin-left"><input type="checkbox" class="sin-checkbox" value="鬧鐘按掉五次差點遲到" data-pts="16">鬧鐘按掉五次差點遲到</span>
+          <span class="sin-pts">+16%</span>
+        </label>
+        <label class="sin-item">
+          <span class="sin-left"><input type="checkbox" class="sin-checkbox" value="體育課找藉口在樹下乘涼" data-pts="12">體育課找藉口在樹下乘涼</span>
+          <span class="sin-pts">+12%</span>
+        </label>
+      </div>
+
+      <div class="input-group">
+        <label>✍️ 補充自首其他微罪（選填）：</label>
+        <input type="text" id="customSinInput" placeholder="例如：把作業留到早自習才寫..." maxlength="32">
+      </div>
+
+      <button class="btn btn-primary" onclick="calculateSin()">🔥 呈交牛來神審判</button>
+
+      <div class="judgment-box" id="judgmentBox">
+        <div style="font-size:0.85rem; font-weight:700;">你的當前罪惡值</div>
+        <div class="sin-score" id="sinScoreDisplay">0%</div>
+        <div class="oracle-verdict" id="oracleVerdictText"></div>
+        <button class="btn btn-secondary" onclick="transferToCert()">📜 立即用此罪狀製作專屬贖罪券 ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: 客製化電子贖罪券生成器 -->
+    <section id="tab-cert" class="parchment-card">
+      <h2 class="section-title">📜 專屬電子贖罪券核發處</h2>
+      <p class="section-subtitle">憑實體贖罪券背面之「聖旨序號」解鎖高清無浮水印版</p>
+
+      <!-- 序號驗證區 -->
+      <div class="verify-box">
+        <label style="display:block; font-size:0.84rem; font-weight:800; margin-bottom:6px;">🔑 輸入實體券聖旨序號（一券限用一次）：</label>
+        <div class="verify-row">
+          <input type="text" id="serialInput" placeholder="例如：NIU-0000" maxlength="16">
+          <button class="btn btn-primary" onclick="verifySerialCode()">驗證開光</button>
+        </div>
+        <div class="verify-status status-locked" id="verifyStatus">🔒 目前為預覽模式（含浮水印），驗證後即可蓋章下載</div>
+      </div>
+
+      <!-- 語言切換 -->
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="langZhBtn" onclick="setCertLang('zh')">中文聖旨版</button>
+        <button class="lang-btn" id="langEnBtn" onclick="setCertLang('en')">英文古典版 (La Peace)</button>
+      </div>
+
+      <!-- 客製化輸入 -->
+      <div class="input-group">
+        <label>👤 受赦免者姓名 / 暱稱：</label>
+        <input type="text" id="certNameInput" placeholder="輸入你的名字（預設：迷途小羔羊）" maxlength="16" oninput="renderCertificate()">
+      </div>
+
+      <div class="input-group">
+        <label>🕊️ 本次特赦罪名：</label>
+        <input type="text" id="certSinInput" value="訊息已讀不回、凌晨三點偷吃宵夜及一切懶惰行為" maxlength="42" oninput="renderCertificate()">
+      </div>
+
+      <div class="input-group">
+        <label>📸 上傳聖光頭像 / 現場自拍（選填）：</label>
+        <input type="file" id="avatarUpload" accept="image/*" onchange="handleAvatarUpload(event)" style="font-size:0.85rem; padding:7px;">
+      </div>
+
+      <!-- 畫布預覽 -->
+      <div class="preview-wrapper">
+        <canvas id="certCanvas" width="900" height="1260"></canvas>
+      </div>
+
+      <!-- 操作按鈕 -->
+      <div class="btn-row">
+        <button class="btn btn-outline" id="stampBtn" onclick="applyHolyStamp()" disabled>💮 蓋上牛來神印</button>
+        <button class="btn btn-primary" id="downloadBtn" onclick="downloadCertificate()" disabled>📥 生成並下載證書</button>
+      </div>
+
+      <!-- 相容 LINE/IG 瀏覽器的長按存圖區 -->
+      <div id="savedImageContainer">
+        <div style="font-weight:900; color:#1f6b32; font-size:0.95rem;">✨ 聖旨已正式開光頒布！</div>
+        <div style="font-size:0.8rem; color:#4a3525; margin-top:3px;">若未自動下載，請直接<strong>長按下方圖片</strong>儲存至手機相簿發限動：</div>
+        <img id="finalCertImg" alt="牛來神電子贖罪券">
+      </div>
+    </section>
+
+    <!-- TAB 3: 鬆弛神諭抽籤機 -->
+    <section id="tab-oracle" class="parchment-card">
+      <h2 class="section-title">🔮 牛來神・每日鬆弛神諭</h2>
+      <p class="section-subtitle">心誠則靈，點擊下方聖徽請領今日指示</p>
+
+      <div class="oracle-stage">
+        <div class="cow-emblem" id="cowEmblem" onclick="drawOracleLot()">🐮</div>
+        <button class="btn btn-primary" onclick="drawOracleLot()">🙏 搖動聖杯求神諭</button>
+
+        <div class="lot-result" id="lotResult">
+          <div class="lot-rank" id="lotRank">上上鬆弛籤</div>
+          <div class="lot-poem" id="lotPoem"></div>
+          <div class="yi-ji-grid">
+            <div class="yi-box"><strong>✅ 今日宜：</strong><span id="lotYi"></span></div>
+            <div class="ji-box"><strong>❌ 今日忌：</strong><span id="lotJi"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 匿名懺悔與積功德牆 -->
+    <section id="tab-wall" class="parchment-card">
+      <h2 class="section-title">🕯️ 匿名懺悔與積功德牆</h2>
+      <p class="section-subtitle">寫下你的荒唐微罪，讓大家幫你敲木魚消業障</p>
+
+      <div class="merit-banner">
+        全場累積功德值：<span id="totalMeritCount" style="color:var(--seal-red); font-size:1.15rem;">1,280</span> 點
+      </div>
+
+      <div class="input-group">
+        <textarea id="confessionInput" rows="2" placeholder="匿名自首：我剛剛其實偷喝了同學的飲料..." maxlength="80"></textarea>
+      </div>
+      <button class="btn btn-secondary" onclick="postConfession()">🕯️ 匿名投遞懺悔</button>
+
+      <div class="wall-list" id="wallList"></div>
+    </section>
+
+    <footer>
+      Anno Domini 2026 • By the Holy Decree of Eternal Chill<br>
+      In the Name of Almighty Cow-Come God (Niu-Lai Shen)
+    </footer>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. SHA-256 加密雜湊驗證清單（原始碼完全不暴露明文序號）
+    // ==========================================
+    const VALID_CODE_HASHES = new Set();
+
+    // 攤主萬用測試碼之 SHA-256 雜湊 (對應明文: NIULAI-2026)
+    const MASTER_TEST_HASH = "e69b80d617538e294895eb99156e4b2c2a538be561cc797319b3161886f600f0";
+
+    // 100 組標準序號清單
+    const RAW_SERIAL_NUMBERS = [
+      "NIU-1024","NIU-1089","NIU-1153","NIU-1207","NIU-1294","NIU-1348","NIU-1412","NIU-1476","NIU-1539","NIU-1591",
+      "NIU-1645","NIU-1703","NIU-1768","NIU-1822","NIU-1895","NIU-1940","NIU-2018","NIU-2074","NIU-2139","NIU-2195",
+      "NIU-2261","NIU-2317","NIU-2384","NIU-2450","NIU-2516","NIU-2583","NIU-2649","NIU-2712","NIU-2788","NIU-2841",
+      "NIU-2906","NIU-2973","NIU-3045","NIU-3119","NIU-3182","NIU-3256","NIU-3314","NIU-3389","NIU-3452","NIU-3518",
+      "NIU-3584","NIU-3640","NIU-3715","NIU-3781","NIU-3847","NIU-3912","NIU-3986","NIU-4053","NIU-4129","NIU-4194",
+      "NIU-4260","NIU-4328","NIU-4391","NIU-4467","NIU-4532","NIU-4608","NIU-4674","NIU-4739","NIU-4815","NIU-4882",
+      "NIU-4946","NIU-5013","NIU-5087","NIU-5154","NIU-5221","NIU-5298","NIU-5364","NIU-5430","NIU-5509","NIU-5572",
+      "NIU-5648","NIU-5711","NIU-5785","NIU-5849","NIU-5916","NIU-5983","NIU-6047","NIU-6114","NIU-6189","NIU-6253",
+      "NIU-6320","NIU-6395","NIU-6461","NIU-6538","NIU-6604","NIU-6679","NIU-6742","NIU-6818","NIU-6885","NIU-6951",
+      "NIU-7026","NIU-7093","NIU-7168","NIU-7234","NIU-7309","NIU-7375","NIU-7441","NIU-7517","NIU-7582","NIU-7649"
+    ];
+
+    async function sha256Hex(str) {
+      const msgBuffer = new TextEncoder().encode(str);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // 狀態變數
+    let isUnlocked = false;
+    let activeCodeHash = null;
+    let isMasterMode = false;
+    let certLang = 'zh';
+    let hasStamped = false;
+    let uploadedAvatarImg = null;
+
+    // 讀取已核銷序號紀錄 (localStorage)
+    function getUsedHashes() {
+      try {
+        return JSON.parse(localStorage.getItem('niulai_used_hashes') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function markHashAsUsed(hash) {
+      if (isMasterMode || !hash) return;
+      const used = getUsedHashes();
+      if (!used.includes(hash)) {
+        used.push(hash);
+        localStorage.setItem('niulai_used_hashes', JSON.stringify(used));
+      }
+    }
+
+    // 初始化雜湊表與介面
+    window.addEventListener('DOMContentLoaded', async () => {
+      for (const code of RAW_SERIAL_NUMBERS) {
+        const h = await sha256Hex(code);
+        VALID_CODE_HASHES.add(h);
+      }
+      renderCertificate();
+      initConfessionWall();
+    });
+
+    // 頁籤切換
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.parchment-card').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btnEl.classList.add('active');
+      if (tabId === 'tab-cert') renderCertificate();
+    }
+
+    // ==========================================
+    // 功能一：罪狀懺悔室
+    // ==========================================
+    document.querySelectorAll('.sin-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'INPUT') {
+          const cb = item.querySelector('input');
+          cb.checked = !cb.checked;
+        }
+        item.classList.toggle('checked', item.querySelector('input').checked);
+      });
+    });
+
+    let lastCheckedSins = [];
+
+    function calculateSin() {
+      const checkboxes = document.querySelectorAll('.sin-checkbox:checked');
+      let totalPts = 0;
+      lastCheckedSins = [];
+
+      checkboxes.forEach(cb => {
+        totalPts += parseInt(cb.dataset.pts, 10);
+        lastCheckedSins.push(cb.value);
+      });
+
+      const customSin = document.getElementById('customSinInput').value.trim();
+      if (customSin) {
+        totalPts += 22;
+        lastCheckedSins.push(customSin);
+      }
+
+      if (lastCheckedSins.length === 0) {
+        alert('請至少勾選一項微罪，或自首一項罪狀！');
+        return;
+      }
+
+      const finalScore = Math.min(99, totalPts + Math.floor(Math.random() * 6));
+      document.getElementById('sinScoreDisplay').textContent = finalScore + '%';
+
+      let verdict = '';
+      if (finalScore < 35) {
+        verdict = '「罪孽尚淺，純屬正常人類生理反應。牛來神賜予你無罪惡感小睡 20 分鐘的權利！」';
+      } else if (finalScore < 70) {
+        verdict = '「你的拖延與鬆弛指數已達警戒線！建議立刻請領一張牛來神贖罪券，方可心安理得繼續耍廢。」';
+      } else {
+        verdict = '「罪大惡極（但非常合理）！唯有奉『永恆鬆弛』之聖旨特赦，方能化解你身上的作業與宵夜業障！」';
+      }
+
+      document.getElementById('oracleVerdictText').textContent = verdict;
+      document.getElementById('judgmentBox').style.display = 'block';
+    }
+
+    function transferToCert() {
+      const summary = lastCheckedSins.slice(0, 3).join('、') + (lastCheckedSins.length > 3 ? '等微罪' : '');
+      document.getElementById('certSinInput').value = summary;
+      const certTabBtn = document.querySelectorAll('.tab-btn')[1];
+      switchTab('tab-cert', certTabBtn);
+    }
+
+    // ==========================================
+    // 功能二：SHA-256 序號驗證 & 贖罪券畫布生成
+    // ==========================================
+    async function verifySerialCode() {
+      const rawInput = document.getElementById('serialInput').value.trim().toUpperCase();
+      const statusEl = document.getElementById('verifyStatus');
+
+      if (!rawInput) {
+        statusEl.className = 'verify-status status-locked';
+        statusEl.textContent = '⚠️ 請輸入實體贖罪券背面的聖旨序號！';
+        return;
+      }
+
+      const inputHash = await sha256Hex(rawInput);
+
+      // 檢查萬用測試碼
+      if (inputHash === MASTER_TEST_HASH) {
+        isUnlocked = true;
+        isMasterMode = true;
+        activeCodeHash = inputHash;
+        unlockUI('✅ 攤主測試模式已啟動（不限次數測試）');
+        return;
+      }
+
+      // 檢查是否為合法序號
+      if (!VALID_CODE_HASHES.has(inputHash)) {
+        statusEl.className = 'verify-status status-locked';
+        statusEl.textContent = '❌ 無效的聖旨序號！請確認是否輸入錯誤，或至攤位請領實體券。';
+        return;
+      }
+
+      // 檢查是否已在該裝置核銷過
+      const usedHashes = getUsedHashes();
+      if (usedHashes.includes(inputHash)) {
+        statusEl.className = 'verify-status status-locked';
+        statusEl.textContent = '🚫 此組序號已在本裝置核銷頒布過！每張實體券限用一次。';
+        return;
+      }
+
+      // 驗證通過
+      isUnlocked = true;
+      isMasterMode = false;
+      activeCodeHash = inputHash;
+      unlockUI('✅ 聖旨序號驗證成功！請蓋上牛來神印並下載證書');
+    }
+
+    function unlockUI(msg) {
+      const statusEl = document.getElementById('verifyStatus');
+      statusEl.className = 'verify-status status-unlocked';
+      statusEl.textContent = msg;
+      document.getElementById('stampBtn').disabled = false;
+      document.getElementById('downloadBtn').disabled = false;
+      renderCertificate();
+    }
+
+    function setCertLang(lang) {
+      certLang = lang;
+      document.getElementById('langZhBtn').classList.toggle('active', lang === 'zh');
+      document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
+      renderCertificate();
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          uploadedAvatarImg = img;
+          renderCertificate();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyHolyStamp() {
+      if (!isUnlocked) return;
+      hasStamped = true;
+      renderCertificate();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const chars = text.split('');
+      let line = '';
+      let currentY = y;
+
+      for (let n = 0; n < chars.length; n++) {
+        const testLine = line + chars[n];
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line, x, currentY);
+          line = chars[n];
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, currentY);
+      return currentY + lineHeight;
+    }
+
+    function renderCertificate() {
+      const canvas = document.getElementById('certCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const userName = document.getElementById('certNameInput').value.trim() || '迷途小羔羊';
+      const userSin = document.getElementById('certSinInput').value.trim() || '一切懶惰、拖延與偷吃宵夜之行為';
+
+      // 1. 羊皮紙漸層背景
+      const grad = ctx.createRadialGradient(W/2, H/2, 80, W/2, H/2, 780);
+      grad.addColorStop(0, '#f8ecd0');
+      grad.addColorStop(0.7, '#e6cfa1');
+      grad.addColorStop(1, '#c5a46d');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 仿舊紙張雜點紋理
+      ctx.fillStyle = 'rgba(110, 75, 35, 0.04)';
+      for (let i = 0; i < 1800; i++) {
+        ctx.fillRect(Math.random() * W, Math.random() * H, 3, 3);
+      }
+
+      // 2. 古典雙層邊框
+      ctx.strokeStyle = '#6e4c28';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(58, 58, W - 116, H - 116);
+
+      // 3. 頂部橢圓聖光頭像框 & "La Peace"
+      const cx = W / 2;
+      const cy = 225;
+      const rx = 86;
+      const ry = 108;
+
+      ctx.fillStyle = '#2c1e16';
+      ctx.font = 'italic 800 54px "Playfair Display", Georgia, serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('La', cx - 125, cy + 16);
+      ctx.textAlign = 'left';
+      ctx.fillText('Peace', cx + 125, cy + 16);
+
+      // 繪製橢圓框底色與頭像
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.fillStyle = '#d9be8c';
+      ctx.fill();
+      ctx.clip();
+
+      if (uploadedAvatarImg) {
+        const scale = Math.max((rx * 2) / uploadedAvatarImg.width, (ry * 2) / uploadedAvatarImg.height);
+        const drawW = uploadedAvatarImg.width * scale;
+        const drawH = uploadedAvatarImg.height * scale;
+        ctx.drawImage(uploadedAvatarImg, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+      } else {
+        ctx.fillStyle = '#2c1e16';
+        ctx.font = '105px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🐮', cx, cy + 6);
+      }
+      ctx.restore();
+
+      // 橢圓金色外框
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx + 5, ry + 5, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = '#9e7328';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+
+      // 4. 標題與聖旨內文
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#2c1e16';
+
+      if (certLang === 'zh') {
+        ctx.font = '900 52px "Noto Serif TC", serif';
+        ctx.fillText('贖 罪 券', cx, 415);
+
+        ctx.font = '700 24px "Cinzel Decorative", serif';
+        ctx.fillStyle = '#6e4c28';
+        ctx.fillText('CERTIFICATE OF INDULGENCE', cx, 455);
+
+        ctx.fillStyle = '#2c1e16';
+        ctx.font = '700 29px "Noto Serif TC", serif';
+        let nextY = wrapText(
+          ctx,
+          `奉「永恆鬆弛」之神聖法令，以牛來（Niu-Lai Shen）之名頒布：茲昭告天下，特赦信徒【${userName}】過往之微罪。`,
+          cx, 535, 720, 48
+        );
+
+        nextY += 22;
+        ctx.fillStyle = '#8e1b14';
+        ctx.font = '900 28px "Noto Serif TC", serif';
+        nextY = wrapText(
+          ctx,
+          `【赦免項目】：${userSin}`,
+          cx, nextY, 720, 46
+        );
+
+        nextY += 26;
+        ctx.fillStyle = '#2c1e16';
+        ctx.font = '600 27px "Noto Serif TC", serif';
+        nextY = wrapText(
+          ctx,
+          '本聖旨特賜予持有人對所有「懶惰」、「拖延症」及「日常小調皮」之完全寬恕。憑此證書，可兌換無罪惡感小睡一次，並享有完全免責權。',
+          cx, nextY, 720, 46
+        );
+
+        ctx.font = '900 34px "Noto Serif TC", serif';
+        ctx.fillText('放膽去耍廢，罪惡感退散！', cx, 1045);
+
+        ctx.font = '700 26px "Noto Serif TC", serif';
+        ctx.fillText('西元 2026 年 12 月 5 日 頒布', cx, 1115);
+
+      } else {
+        ctx.font = '900 36px "Cinzel Decorative", serif';
+        ctx.fillText('CERTIFICATE OF INDULGENCE', cx, 420);
+
+        ctx.font = '600 25px "Playfair Display", serif';
+        let nextY = wrapText(
+          ctx,
+          `In the Name of the Almighty Cow-Come God (Niu-Lai Shen), Know Ye, and Ye Shall Vibe, that 【${userName}】 is hereby Officially absolved of all poor life choices.`,
+          cx, 500, 720, 40
+        );
+
+        nextY += 20;
+        ctx.fillStyle = '#8e1b14';
+        ctx.font = '700 24px "Noto Serif TC", "Playfair Display", serif';
+        nextY = wrapText(
+          ctx,
+          `Absolved Sins: ${userSin}`,
+          cx, nextY, 720, 38
+        );
+
+        nextY += 24;
+        ctx.fillStyle = '#2c1e16';
+        ctx.font = '600 25px "Playfair Display", serif';
+        nextY = wrapText(
+          ctx,
+          'This document grants Total Forgiveness for minor Sins of Laziness, Procrastination, and General Naughtiness. Valid for one guilt-free nap and zero accountability.',
+          cx, nextY, 720, 40
+        );
+
+        ctx.font = '800 28px "Playfair Display", serif';
+        ctx.fillText('Go forth and Chill, Guilt Be Gone!', cx, 1020);
+        ctx.font = '600 24px "Playfair Display", serif';
+        ctx.fillText('By the Holy Decree of Eternal Chill, in the Name of God Niu-Lai.', cx, 1062);
+
+        ctx.font = '700 24px "Playfair Display", serif';
+        ctx.fillText('Done this 5th Day of December, Anno Domini 2026', cx, 1125);
+      }
+
+      // 5. 紅色牛來神火漆印章
+      if (hasStamped) {
+        ctx.save();
+        ctx.translate(W - 205, H - 195);
+        ctx.rotate(-14 * Math.PI / 180);
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 78, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(155, 22, 16, 0.88)';
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#630b07';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 66, 0, Math.PI * 2);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#f6e8c8';
+        ctx.stroke();
+
+        ctx.fillStyle = '#f6e8c8';
+        ctx.textAlign = 'center';
+        ctx.font = '900 22px "Noto Serif TC", serif';
+        ctx.fillText('牛來神教', 0, -14);
+        ctx.font = '900 26px "Noto Serif TC", serif';
+        ctx.fillText('特赦聖印', 0, 18);
+        ctx.font = '700 13px "Cinzel Decorative", serif';
+        ctx.fillText('NIU-LAI SHEN', 0, 42);
+        ctx.restore();
+      }
+
+      // 6. 未解鎖前壓上防偽預覽浮水印
+      if (!isUnlocked) {
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(-28 * Math.PI / 180);
+        ctx.fillStyle = 'rgba(142, 27, 20, 0.24)';
+        ctx.font = '900 68px "Noto Serif TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('PREVIEW • 尚未開光', 0, -30);
+        ctx.font = '700 36px "Noto Serif TC", sans-serif';
+        ctx.fillText('請輸入實體券序號解鎖高清版', 0, 35);
+        ctx.restore();
+      }
+    }
+
+    function downloadCertificate() {
+      if (!isUnlocked) {
+        alert('請先輸入實體贖罪券序號完成開光驗證！');
+        return;
+      }
+
+      if (!hasStamped) {
+        hasStamped = true;
+        renderCertificate();
+      }
+
+      // 核銷並鎖定此組序號（測試碼除外）
+      markHashAsUsed(activeCodeHash);
+
+      const canvas = document.getElementById('certCanvas');
+      const dataUrl = canvas.toDataURL('image/png');
+      const userName = document.getElementById('certNameInput').value.trim() || '迷途小羔羊';
+
+      // 顯示實體 img 供手機長按儲存（相容 LINE / IG 內建瀏覽器）
+      const savedContainer = document.getElementById('savedImageContainer');
+      const finalImg = document.getElementById('finalCertImg');
+      finalImg.src = dataUrl;
+      savedContainer.style.display = 'block';
+      savedContainer.scrollIntoView({ behavior: 'smooth' });
+
+      // 觸發標準瀏覽器下載
+      const link = document.createElement('a');
+      link.download = `牛來神贖罪券_${userName}.png`;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // 若非萬用測試碼，下載完成後更新狀態提示
+      if (!isMasterMode) {
+        const statusEl = document.getElementById('verifyStatus');
+        statusEl.className = 'verify-status status-unlocked';
+        statusEl.textContent = '🎉 本張序號已完成核銷頒布！若需製作下一張請輸入新序號。';
+        isUnlocked = false;
+        document.getElementById('stampBtn').disabled = true;
+        document.getElementById('downloadBtn').disabled = true;
+        document.getElementById('serialInput').value = '';
+      }
+    }
+
+    // ==========================================
+    // 功能三：鬆弛神諭抽籤機（純神諭無優惠券）
+    // ==========================================
+    const ORACLE_LOTS = [
+      { rank: '上上鬆弛籤', poem: '「書山有路勤為徑，今日牛來准你停；放空發呆皆修行，萬事明天再進行。」', yi: '午睡兩小時、買手搖飲', ji: '翻開參考書、自我反省' },
+      { rank: '大吉耍廢籤', poem: '「凌晨三點宵夜香，牛來神明在身旁；熱量全歸宇宙管，吃飽睡好最健康。」', yi: '吃炸雞排、已讀不回', ji: '站上體重計、熬夜趕工' },
+      { rank: '中吉佛系籤', poem: '「考卷題目千千萬，不會就猜 C 與 B；盡人事後聽天命，牛來保佑你過關。」', yi: '轉筆發呆、找朋友聊天', ji: '臨時抱佛腳、過度焦慮' },
+      { rank: '上吉免責籤', poem: '「遲到早退皆浮雲，靈魂需要慢呼吸；今日一切小過失，牛來神旨全赦免。」', yi: '散步逛園遊會、拍限動', ji: '幫自己排滿行事曆' },
+      { rank: '特等放空籤', poem: '「世人笑我太瘋癲，我笑世人看不穿；既然早晚都要做，不如明天再打算。」', yi: '聽音樂放空、吃甜點', ji: '在假日討論功課' }
+    ];
+
+    function drawOracleLot() {
+      const emblem = document.getElementById('cowEmblem');
+      emblem.classList.remove('shake');
+      void emblem.offsetWidth;
+      emblem.classList.add('shake');
+
+      setTimeout(() => {
+        const lot = ORACLE_LOTS[Math.floor(Math.random() * ORACLE_LOTS.length)];
+        document.getElementById('lotRank').textContent = lot.rank;
+        document.getElementById('lotPoem').textContent = lot.poem;
+        document.getElementById('lotYi').textContent = lot.yi;
+        document.getElementById('lotJi').textContent = lot.ji;
+        document.getElementById('lotResult').style.display = 'block';
+      }, 380);
+    }
+
+    // ==========================================
+    // 功能四：匿名懺悔與積功德牆
+    // ==========================================
+    const DEFAULT_CONFESSIONS = [
+      { text: '我昨天說要讀英文單字，結果滑短影音滑到凌晨兩點半...', merit: 42 },
+      { text: '體育課跑 800 公尺的時候我偷偷少跑半圈，對不起牛來神。', merit: 37 },
+      { text: '把老師派的學習單留到今天早自習才用光速寫完！', merit: 58 }
+    ];
+
+    let totalMerit = 1280;
+
+    function initConfessionWall() {
+      const listEl = document.getElementById('wallList');
+      listEl.innerHTML = '';
+      DEFAULT_CONFESSIONS.forEach(item => {
+        appendWallItem(item.text, item.merit);
+      });
+    }
+
+    function appendWallItem(text, initialMerit) {
+      const listEl = document.getElementById('wallList');
+      const div = document.createElement('div');
+      div.className = 'wall-item';
+      div.innerHTML = `
+        <div class="wall-text">「${escapeHtml(text)}」</div>
+        <div class="wall-footer">
+          <span>匿名信徒 • 剛剛</span>
+          <button class="merit-btn" onclick="addMerit(this)">🙏 幫他消業障 (+<span>${initialMerit}</span>)</button>
+        </div>
+      `;
+      listEl.prepend(div);
+    }
+
+    function postConfession() {
+      const input = document.getElementById('confessionInput');
+      const text = input.value.trim();
+      if (!text) {
+        alert('請先寫下你的懺悔內容！');
+        return;
+      }
+      appendWallItem(text, 1);
+      input.value = '';
+      totalMerit += 10;
+      document.getElementById('totalMeritCount').textContent = totalMerit.toLocaleString();
+    }
+
+    function addMerit(btn) {
+      const span = btn.querySelector('span');
+      span.textContent = parseInt(span.textContent, 10) + 1;
+      totalMerit += 1;
+      document.getElementById('totalMeritCount').textContent = totalMerit.toLocaleString();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
